@@ -1,232 +1,210 @@
-# Open University Learning Analytics Dataset (OULAD)
+# OULAD Learning Analytics Research
 
-## Descripción general
+## 1. Introducción
 
-Este repositorio documenta el **Open University Learning Analytics Dataset (OULAD)**, un conjunto de datos ampliamente utilizado en el ámbito de la analítica del aprendizaje.
+Este repositorio presenta un análisis del **Open University Learning Analytics Dataset (OULAD)**, un conjunto de datos abierto desarrollado por **The Open University (Reino Unido)** a través del **Knowledge Media Institute (KMi)**. Este dataset ha sido diseñado con fines investigativos para el estudio del comportamiento académico en entornos de educación a distancia apoyados en tecnología.
 
-El dataset contiene información anonimizada sobre:
-- Cursos (módulos)
-- Estudiantes
-- Interacciones de los estudiantes con el Entorno Virtual de Aprendizaje (VLE)
+La Open University es una institución líder en educación abierta y a distancia, caracterizada por el uso intensivo de plataformas virtuales de aprendizaje. En este contexto, el dataset OULAD constituye una fuente fundamental para el análisis de datos educativos, permitiendo comprender cómo los estudiantes interactúan con los contenidos digitales, cómo se desempeñan académicamente y qué factores influyen en su éxito o abandono.
 
-Incluye datos de **siete módulos seleccionados**, cuyas presentaciones inician en:
+---
+
+## 2. Objetivo del repositorio
+
+El propósito de este repositorio es desarrollar un análisis integral del dataset OULAD mediante:
+
+- Exploración de datos educativos a gran escala  
+- Análisis descriptivo del comportamiento estudiantil  
+- Evaluación de factores socioeducativos y académicos  
+- Modelado predictivo del rendimiento académico  
+- Identificación de patrones de interacción en entornos virtuales  
+
+Este proyecto está orientado a investigadores, docentes, analistas de datos y profesionales interesados en la **analítica del aprendizaje (Learning Analytics)** y la **educación basada en datos**.
+
+---
+
+## 3. Descripción del dataset
+
+El **Open University Learning Analytics Dataset (OULAD)** contiene información anonimizada sobre:
+
+- Estudiantes matriculados en diferentes módulos académicos  
+- Características demográficas y educativas  
+- Evaluaciones académicas y resultados  
+- Interacciones con materiales en el entorno virtual (VLE)  
+
+El dataset incluye datos de **siete módulos seleccionados**, con presentaciones académicas que inician en:
+
 - **Febrero (B)**
 - **Octubre (J)**
 
-Todos los datos están disponibles en formato **CSV** y las tablas se relacionan mediante identificadores únicos.
+Cada presentación representa una cohorte académica distinta. Las estructuras de las presentaciones B y J pueden diferir, por lo que en algunos análisis es recomendable tratarlas por separado.
 
 ---
 
-## Datos
+## 4. Estructura de los datos
 
-El dataset puede descargarse desde la fuente oficial de Open University.
+El dataset está compuesto por múltiples archivos CSV interrelacionados mediante identificadores únicos. A continuación, se describen los principales:
 
-### Verificación de integridad
-Se recomienda validar el archivo descargado mediante el uso del **checksum MD5** proporcionado.
+### 4.1 courses.csv
+Contiene la información de los módulos y sus presentaciones.
 
----
-
-## Testimonios
-
-### Learning Analytics & Open Data Hackathon 3.0  
-**University of British Columbia, Canadá**
-
-Evento de dos días donde más de 100 participantes trabajaron con el dataset, desarrollando proyectos enfocados en:
-- Comparación social
-- Visualización de datos
-
-### LAK18 Hackathon  
-**Learning Analytics and Knowledge Conference (Sydney, Australia)**
-
-El evento promovió el pensamiento multidisciplinario en torno a desafíos abiertos en analítica del aprendizaje.  
-OULAD fue uno de los datasets recomendados por los organizadores.
+- code_module: identificador del módulo  
+- code_presentation: año y tipo de presentación (B o J)  
+- length: duración del módulo en días  
 
 ---
 
-## Descripción de los datos
+### 4.2 assessments.csv
+Describe las evaluaciones académicas.
 
-### Esquema de base de datos
+- id_assessment: identificador de la evaluación  
+- assessment_type: tipo (TMA, CMA, Exam)  
+- date: fecha relativa al inicio del curso  
+- weight: peso porcentual  
 
-El dataset está compuesto por múltiples archivos CSV interrelacionados:
-
----
-
-### courses.csv
-
-Contiene la lista de módulos y sus presentaciones.
-
-| Columna | Descripción |
-|--------|------------|
-| code_module | Identificador del módulo |
-| code_presentation | Año + B (febrero) o J (octubre) |
-| length | Duración en días |
-
-Nota:
-Las presentaciones tipo B y J pueden diferir estructuralmente. En algunos casos (CCC, EEE, GGG) es necesario utilizar información cruzada entre presentaciones.
+Permite analizar la estructura de evaluación y su impacto en el rendimiento.
 
 ---
 
-### assessments.csv
+### 4.3 studentInfo.csv
+Contiene variables demográficas y resultados académicos.
 
-Información sobre evaluaciones en cada módulo.
+- género, región, edad  
+- nivel educativo previo  
+- intentos anteriores  
+- créditos cursados  
+- resultado final  
 
-| Columna | Descripción |
-|--------|------------|
-| code_module | Identificador del módulo |
-| code_presentation | Identificador de la presentación |
-| id_assessment | ID de la evaluación |
-| assessment_type | Tipo (TMA, CMA, Exam) |
-| date | Días desde el inicio del curso |
-| weight | Peso porcentual |
-
-Nota:
-- Los exámenes finales suelen tener peso 100%.
-- La suma de otras evaluaciones también equivale a 100%.
+Este archivo es clave para análisis de equidad, segmentación y desempeño.
 
 ---
 
-### vle.csv
+### 4.4 studentRegistration.csv
+Información sobre la inscripción y abandono.
 
-Describe los materiales disponibles en el entorno virtual.
+- fecha de registro  
+- fecha de retiro (si aplica)  
 
-| Columna | Descripción |
-|--------|------------|
-| id_site | Identificador del recurso |
-| code_module | Código del módulo |
-| code_presentation | Código de presentación |
-| activity_type | Tipo de actividad |
-| week_from | Semana de inicio |
-| week_to | Semana de finalización |
+Permite estudiar la deserción estudiantil.
 
 ---
 
-### studentInfo.csv
+### 4.5 studentAssessment.csv
+Resultados de evaluaciones individuales.
 
-Información demográfica y resultados de los estudiantes.
+- fecha de entrega  
+- calificación (0–100)  
+- estado de transferencia  
 
-| Columna | Descripción |
-|--------|------------|
-| code_module | Módulo |
-| code_presentation | Presentación |
-| id_student | ID del estudiante |
-| gender | Género |
-| region | Región geográfica |
-| highest_education | Nivel educativo |
-| imd_band | Índice de privación |
-| age_band | Rango de edad |
-| num_of_prev_attempts | Intentos previos |
-| studied_credits | Créditos cursados |
-| disability | Declaración de discapacidad |
-| final_result | Resultado final |
+Fundamental para análisis de rendimiento académico.
 
 ---
 
-### studentRegistration.csv
+### 4.6 vle.csv
+Describe los recursos disponibles en el entorno virtual.
 
-Información sobre registro de estudiantes.
-
-| Columna | Descripción |
-|--------|------------|
-| code_module | Módulo |
-| code_presentation | Presentación |
-| id_student | ID del estudiante |
-| date_registration | Días respecto al inicio (puede ser negativo) |
-| date_unregistration | Fecha de retiro |
-
-Nota:
-Los estudiantes que abandonan el curso tienen "Withdrawal" en su resultado final.
+- tipo de actividad (pdf, html, etc.)  
+- planificación temporal del recurso  
 
 ---
 
-### studentAssessment.csv
+### 4.7 studentVle.csv
+Registra la interacción de los estudiantes con el VLE.
 
-Resultados de evaluaciones de estudiantes.
+- número de clics por día  
+- uso de recursos  
 
-| Columna | Descripción |
-|--------|------------|
-| id_assessment | ID de evaluación |
-| id_student | ID del estudiante |
-| date_submitted | Fecha de entrega |
-| is_banked | Transferido de otra presentación |
-| score | Calificación (0–100) |
-
-Nota:
-- Puntuaciones menores a 40 se consideran reprobadas.
+Este archivo es central para medir el compromiso (engagement) estudiantil.
 
 ---
 
-### studentVle.csv
+## 5. Enfoque metodológico
 
-Interacciones de estudiantes con el VLE.
+El análisis se desarrolla en tres niveles:
 
-| Columna | Descripción |
-|--------|------------|
-| code_module | Módulo |
-| code_presentation | Presentación |
-| id_student | ID del estudiante |
-| id_site | Recurso |
-| date | Día de interacción |
-| sum_click | Número de interacciones |
+### 5.1 Análisis descriptivo
+- Caracterización de estudiantes  
+- Distribución de variables  
+- Patrones de interacción  
 
----
+### 5.2 Análisis inferencial
+- Relación entre variables académicas y demográficas  
+- Evaluación de significancia estadística  
 
-## Ejemplos
-
-### Open Data Mashup 2015
-
-Se desarrolló un subconjunto del dataset para demostrar su uso en Londres.
-
-Incluye:
-- Documento explicativo (PDF)
-- Subconjunto en formato `.Rdata`
+### 5.3 Modelado predictivo
+- Predicción del rendimiento académico  
+- Detección temprana de abandono  
+- Clasificación de estudiantes según riesgo  
 
 ---
 
-## Derechos y Licencia
+## 6. Herramientas y tecnologías
 
-Este dataset está distribuido bajo la licencia:
+El proyecto utiliza:
 
-**Creative Commons Attribution 4.0 (CC-BY 4.0)**
+- Python (pandas, numpy, scikit-learn, matplotlib, seaborn)  
+- R (tidyverse, ggplot2, modelos estadísticos)  
+- Jupyter Notebooks  
+- Técnicas de aprendizaje automático y análisis estadístico  
 
 ---
 
-## Cómo citar
+## 7. Uso del dataset
 
-Se recomienda utilizar la siguiente referencia:
+Debido al tamaño del dataset, los archivos completos **no se incluyen en este repositorio**.
+
+El dataset puede descargarse desde la fuente oficial:
+
+https://analyse.kmi.open.ac.uk/open_dataset
+
+Se recomienda trabajar con subconjuntos o particiones del dataset para facilitar su procesamiento.
+
+---
+
+## 8. Aplicaciones del proyecto
+
+Este repositorio puede ser utilizado para:
+
+- Investigación en educación  
+- Desarrollo de modelos de predicción académica  
+- Análisis de abandono estudiantil  
+- Diseño de políticas educativas basadas en datos  
+- Formación en ciencia de datos aplicada a educación  
+
+---
+
+## 9. Licencia
+
+El dataset OULAD se distribuye bajo licencia:
+
+Creative Commons Attribution 4.0 (CC-BY 4.0)
+
+---
+
+## 10. Citación
 
 Kuzilek, J., Hlosta, M., Zdrahal, Z. (2017).  
-*Open University Learning Analytics dataset*.  
+Open University Learning Analytics dataset.  
 Scientific Data, 4:170171.  
-DOI: https://doi.org/10.1038/sdata.2017.171
+https://doi.org/10.1038/sdata.2017.171
 
 ---
 
-## Contacto
+## 11. Créditos
 
-Administradores del dataset:
+Este proyecto reconoce y otorga todos los créditos a:
 
+**The Open University**  
+**Knowledge Media Institute (KMi)**  
+
+Autores del dataset:
 - Jakub Kuzilek  
 - Martin Hlosta  
 - Zdenek Zdrahal  
 
-Knowledge Media Institute  
-The Open University  
-Milton Keynes, MK7 6AA  
-United Kingdom
-
 ---
 
-## Créditos
+## 12. Consideraciones éticas
 
-Este repositorio reconoce y da todo el crédito a:
-
-**The Open University**  
-y al equipo del **Knowledge Media Institute (KMi)** por la creación, mantenimiento y publicación del dataset OULAD.
+El dataset es anonimizado y su uso debe estar orientado a fines académicos, investigativos y educativos, respetando principios éticos en el manejo de datos.
 
 ---
-
-## Políticas
-
-- Política de Cookies  
-- Política de Privacidad  
-- Declaración de Accesibilidad  
